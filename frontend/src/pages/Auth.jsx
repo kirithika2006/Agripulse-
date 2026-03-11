@@ -28,7 +28,7 @@ const Auth = () => {
 
         // Check if user exists
         try {
-            const res = await fetch('http://localhost:5000/api/check-user', {
+            const res = await fetch('/api/check-user', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ phoneNumber: formData.phoneNumber })
@@ -43,7 +43,7 @@ const Auth = () => {
                 sendOTP();
             }
         } catch (err) {
-            setError('Network Error');
+            setError('Network Error: Please ensure the backend server is running on port 5000.');
         } finally {
             setLoading(false);
         }
@@ -51,7 +51,7 @@ const Auth = () => {
 
     const sendOTP = async () => {
         try {
-            const response = await fetch('http://localhost:5000/api/otp', {
+            const response = await fetch('/api/otp', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ phoneNumber: formData.phoneNumber })
@@ -70,7 +70,7 @@ const Auth = () => {
         e.preventDefault();
         setLoading(true);
         try {
-            const response = await fetch('http://localhost:5000/api/verify', {
+            const response = await fetch('/api/verify', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ phoneNumber: formData.phoneNumber, otp: formData.otp })
@@ -98,7 +98,7 @@ const Auth = () => {
         e.preventDefault();
         setLoading(true);
         try {
-            const response = await fetch('http://localhost:5000/api/login', {
+            const response = await fetch('/api/login', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ phoneNumber: formData.phoneNumber, password: formData.password })
@@ -106,6 +106,8 @@ const Auth = () => {
             const data = await response.json();
 
             if (data.success) {
+                // Save user to localStorage for session persistence
+                localStorage.setItem('user', JSON.stringify(data.user));
                 navigate('/dashboard');
             } else {
                 setError(t('invalidCredentials'));

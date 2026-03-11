@@ -1,0 +1,395 @@
+/* MarketTracking.css — Scoped with mt- prefix, matches AgriPulse theme */
+
+.mt-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: 'Outfit', sans-serif;
+}
+
+.mt-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.mt-header-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.mt-header-title h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2E7D32;
+    margin: 0;
+}
+
+.mt-back-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 0.5rem 1rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #555;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.mt-back-btn:hover {
+    background: #f1f8e9;
+    border-color: #4CAF50;
+    color: #2E7D32;
+}
+
+.mt-main {
+    flex: 1;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.mt-card {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(76, 175, 80, 0.1);
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+.mt-hero {
+    text-align: center;
+    background: linear-gradient(135deg, rgba(46, 125, 50, 0.1), rgba(255, 152, 0, 0.05));
+}
+
+.mt-hero h2 {
+    color: #2E7D32;
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.mt-hero p {
+    color: #666;
+    font-size: 1.1rem;
+}
+
+.mt-section-title {
+    font-size: 1.5rem;
+    color: #333;
+    margin-bottom: 1.5rem;
+}
+
+.mt-crop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+/* Crop Card Styles */
+.mt-crop-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid #eee;
+    position: relative;
+}
+
+.mt-crop-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+    border-color: #4CAF50;
+}
+
+.mt-crop-card.selected {
+    border: 2px solid #4CAF50;
+    background: rgba(76, 175, 80, 0.03);
+}
+
+.mt-crop-image-container {
+    height: 180px;
+    position: relative;
+}
+
+.mt-crop-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.mt-crop-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 1rem;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+}
+
+.mt-crop-name {
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.mt-crop-details {
+    padding: 1.2rem;
+}
+
+.mt-water-req {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.mt-icon-blue {
+    color: #2196F3;
+}
+
+.mt-price-tags {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 1rem;
+}
+
+.mt-price-tag {
+    display: flex;
+    flex-direction: column;
+    padding: 0.6rem;
+    border-radius: 10px;
+}
+
+.mt-price-tag.city {
+    background: #e8f5e9;
+    color: #2E7D32;
+}
+
+.mt-price-tag.village {
+    background: #fff3e0;
+    color: #E65100;
+}
+
+.mt-price-tag .label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.mt-price-tag .value {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.mt-profit-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #2E7D32;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+    width: fit-content;
+}
+
+.mt-select-btn {
+    width: 100%;
+    padding: 0.7rem;
+    border: none;
+    border-radius: 10px;
+    background: #f5f5f5;
+    color: #333;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.mt-crop-card.selected .mt-select-btn {
+    background: #4CAF50;
+    color: white;
+}
+
+/* Comparison Styles */
+.mt-comparison {
+    background: white;
+}
+
+.mt-comparison-title {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 1.5rem;
+    color: #333;
+}
+
+.mt-comparison-grid {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.mt-comparison-item {
+    flex: 1;
+    max-width: 300px;
+    padding: 2rem;
+    border-radius: 20px;
+    text-align: center;
+    border: 1px solid #eee;
+}
+
+.mt-comparison-item.city {
+    background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+}
+
+.mt-comparison-item.village {
+    background: linear-gradient(135deg, #fff3e0, #fff8e1);
+}
+
+.mt-comparison-item h4 {
+    margin: 10px 0;
+    color: #555;
+}
+
+.mt-comparison-item .price {
+    font-size: 2.5rem;
+    font-weight: 800;
+}
+
+.mt-comparison-item .emoji {
+    font-size: 3rem;
+}
+
+.mt-vs-badge {
+    width: 60px;
+    height: 60px;
+    background: #4CAF50;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+}
+
+/* Chart Styles */
+.mt-chart-wrapper {
+    margin-top: 1rem;
+}
+
+.mt-chart-title {
+    margin-bottom: 1.5rem;
+    color: #333;
+    text-align: center;
+}
+
+/* Recommendation Styles */
+.mt-recommendation {
+    border-left: 6px solid #4CAF50;
+}
+
+.mt-rec-content {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+}
+
+.mt-rec-icon {
+    font-size: 2.5rem;
+}
+
+.mt-rec-text h3 {
+    margin-top: 0;
+    color: #2E7D32;
+    margin-bottom: 0.5rem;
+}
+
+.mt-rec-text p {
+    color: #555;
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+.mt-rec-text .highlight {
+    color: #2E7D32;
+    font-weight: 800;
+    font-size: 1.2rem;
+}
+
+/* Animations */
+.mt-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Loading & Error */
+.mt-page.loading,
+.mt-page.error {
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 80px);
+}
+
+.mt-spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #eee;
+    border-top: 5px solid #4CAF50;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 1rem;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 768px) {
+    .mt-comparison-grid {
+        flex-direction: column;
+    }
+
+    .mt-vs-badge {
+        transform: rotate(90deg);
+    }
+
+    .mt-comparison-item {
+        width: 100%;
+    }
+}

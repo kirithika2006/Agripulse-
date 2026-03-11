@@ -13,7 +13,20 @@ const Dashboard = () => {
     const [sidebarOpen, setSidebarOpen] = useState(false);
     const [weather, setWeather] = useState(null);
     const [locationAllowed, setLocationAllowed] = useState(false);
+    const [agriStreak, setAgriStreak] = useState(0);
     const API_KEY = "a95bc74dd959caff7f8c7f1551945014";
+
+    const user = JSON.parse(localStorage.getItem('user'));
+    const farmerId = user?.id || user?._id;
+
+    // Fetch AgriStreak score
+    useEffect(() => {
+        if (!farmerId) return;
+        fetch(`/api/streak/${farmerId}`)
+            .then(r => r.json())
+            .then(data => { if (data.success) setAgriStreak(data.streak); })
+            .catch(err => console.error('Streak fetch error:', err));
+    }, [farmerId]);
 
     // Fetch Weather (OpenWeatherMap)
     useEffect(() => {
@@ -38,12 +51,12 @@ const Dashboard = () => {
     }, []);
 
     const menuItems = [
-        { id: 'yourCrop', icon: Sprout, label: t('yourCrop'), color: '#4CAF50' },
-        { id: 'aiAdvisory', icon: Bot, label: t('aiAdvisory'), color: '#2196F3' },
-        { id: 'pestDetection', icon: Bug, label: t('pestDetection'), color: '#f44336' },
-        { id: 'marketTracking', icon: TrendingUp, label: t('marketTracking'), color: '#FF9800' },
-        { id: 'loanDetails', icon: HandCoins, label: t('loanDetails'), color: '#9C27B0' },
-        { id: 'sellCrops', icon: ShoppingCart, label: t('sellCrops'), color: '#795548' },
+        { id: 'yourCrop', icon: Sprout, label: t('yourCrop'), color: '#4CAF50', emoji: '🌱' },
+        { id: 'aiAdvisory', icon: Bot, label: t('aiAdvisory'), color: '#2196F3', emoji: '🤖' },
+        { id: 'pestDetection', icon: Bug, label: t('pestDetection'), color: '#f44336', emoji: '🛡️' },
+        { id: 'marketTracking', icon: TrendingUp, label: t('marketTracking'), color: '#FF9800', emoji: '📈' },
+        { id: 'loanDetails', icon: HandCoins, label: t('loanDetails'), color: '#9C27B0', emoji: '💰' },
+        { id: 'sellCrops', icon: ShoppingCart, label: t('sellCrops'), color: '#795548', emoji: '🧺' },
     ];
 
     const getDayLabel = (index) => {
@@ -86,7 +99,14 @@ const Dashboard = () => {
                 </div>
                 <nav className="sidebar-nav">
                     {menuItems.map(item => (
-                        <div key={item.id} className="nav-item">
+                        <div key={item.id} className="nav-item" onClick={() => {
+                            if (item.id === 'yourCrop') navigate('/your-crop');
+                            if (item.id === 'loanDetails') navigate('/loan-details');
+                            if (item.id === 'aiAdvisory') navigate('/ai-advisory');
+                            if (item.id === 'pestDetection') navigate('/pest-detection');
+                            if (item.id === 'marketTracking') navigate('/market-tracking');
+                            setSidebarOpen(false);
+                        }}>
                             <item.icon size={20} color={item.color} /> <span>{item.label}</span>
                         </div>
                     ))}
@@ -103,72 +123,108 @@ const Dashboard = () => {
                         <Menu size={28} />
                     </button>
                     <h1>{t('dashboard')}</h1>
-                    <button className="icon-btn notification-btn">
-                        <Bell size={24} />
-                        <span className="badge">2</span>
-                    </button>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                        <motion.div
+                            animate={agriStreak > 0 ? { scale: [1, 1.05, 1] } : {}}
+                            transition={{ repeat: Infinity, duration: 2, repeatDelay: 3 }}
+                            style={{
+                                display: 'flex', alignItems: 'center', gap: '5px',
+                                background: '#ff6d00', // Solid Professional Orange
+                                color: 'white', borderRadius: '4px',
+                                padding: '5px 12px', fontSize: '14px', fontWeight: '700',
+                                boxShadow: '0 2px 8px rgba(255,109,0,0.3)',
+                                cursor: 'default'
+                            }}
+                            title={t('agriStreak')}
+                        >
+                            🔥 {agriStreak}
+                        </motion.div>
+                        <button className="icon-btn notification-btn">
+                            <Bell size={24} color="#333" />
+                            <span className="badge">2</span>
+                        </button>
+                    </div>
                 </header>
 
-                <div className="dashboard-layout">
-                    {/* Hero Weather Section */}
+                <div className="dashboard-layout-horizontal">
+                    {/* Hero Weather Section - Top Half */}
                     <motion.div
-                        initial={{ opacity: 0, y: -20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.6 }}
-                        className="weather-hero"
+                        initial={{ opacity: 0, scale: 0.95 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ duration: 0.8 }}
+                        className="weather-hero-horizontal"
                     >
                         {locationAllowed && weather && forecastItems.length > 0 ? (
-                            <div className="weather-content">
-                                <div className="current-weather">
-                                    <div className="weather-main-icon">
+                            <div className="weather-content-horizontal">
+                                <div className="current-weather-main">
+                                    <div className="weather-main-icon-large">
                                         {getWeatherIcon(
                                             forecastItems[0].weather[0].id,
-                                            80,
+                                            120,
                                             forecastItems[0].weather[0].id === 800 ? "spinning-sun" : "floating-cloud"
                                         )}
                                     </div>
-                                    <div className="temp-display">
-                                        <span className="big-temp">{Math.round(forecastItems[0].main.temp)}°C</span>
-                                        <span className="weather-desc">
+                                    <div className="temp-display-large">
+                                        <div className="big-temp-horizontal">{Math.round(forecastItems[0].main.temp)}°C</div>
+                                        <div className="weather-desc-horizontal">
                                             {forecastItems[0].weather[0].main} • {t('today')}
-                                        </span>
+                                        </div>
+                                    </div>
+                                    <div className="weather-stats-horizontal">
+                                        <div className="stat-item">
+                                            <Droplets size={24} />
+                                            <span>{forecastItems[0].main.humidity}%</span>
+                                        </div>
+                                        <div className="stat-item">
+                                            <Wind size={24} />
+                                            <span>{Math.round(forecastItems[0].wind.speed)} km/h</span>
+                                        </div>
                                     </div>
                                 </div>
 
-                                <div className="forecast-row">
+                                <div className="forecast-strip">
                                     {forecastItems.map((item, index) => (
-                                        <div key={index} className="forecast-item">
-                                            <span className="day-name">{getDayLabel(index)}</span>
-                                            {getWeatherIcon(item.weather[0].id, 24)}
-                                            <span className="forecast-temp">{Math.round(item.main.temp)}°</span>
+                                        <div key={index} className="forecast-strip-item">
+                                            <span className="day-abbr">{getDayLabel(index)}</span>
+                                            {getWeatherIcon(item.weather[0].id, 32)}
+                                            <span className="strip-temp">{Math.round(item.main.temp)}°</span>
                                         </div>
                                     ))}
                                 </div>
                             </div>
                         ) : (
                             <div className="weather-loading">
-                                <CloudSun size={64} className="floating-cloud" color="white" />
+                                <CloudSun size={80} className="floating-cloud" color="white" />
                                 <p>{locationAllowed ? t('loadingWeather') : t('weatherError')}</p>
                             </div>
                         )}
                     </motion.div>
 
-                    {/* Navigation Grid - 3 Columns */}
-                    <div className="dashboard-grid-enhanced">
+                    {/* Navigation Grid - Bottom Half */}
+                    <div className="dashboard-bottom-grid">
                         {menuItems.map((item, index) => (
                             <motion.div
                                 key={item.id}
-                                className="menu-card-enhanced"
-                                initial={{ opacity: 0, scale: 0.9 }}
-                                animate={{ opacity: 1, scale: 1 }}
+                                className="menu-card-premium"
+                                onClick={() => {
+                                    if (item.id === 'yourCrop') navigate('/your-crop');
+                                    if (item.id === 'loanDetails') navigate('/loan-details');
+                                    if (item.id === 'aiAdvisory') navigate('/ai-advisory');
+                                    if (item.id === 'pestDetection') navigate('/pest-detection');
+                                    if (item.id === 'marketTracking') navigate('/market-tracking');
+                                }}
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: index * 0.1 }}
-                                whileHover={{ scale: 1.05, translateY: -5, boxShadow: "0 10px 25px rgba(0,0,0,0.1)" }}
+                                whileHover={{ scale: 1.05, translateY: -8, boxShadow: "0 15px 35px rgba(0,0,0,0.2)" }}
                                 whileTap={{ scale: 0.95 }}
                             >
-                                <div className="card-icon-circle" style={{ backgroundColor: `${item.color}15` }}>
-                                    <item.icon size={40} color={item.color} />
+                                <div className="card-icon-container">
+                                    <span style={{ fontSize: '32px' }}>{item.emoji}</span>
                                 </div>
-                                <h3>{item.label}</h3>
+                                <div className="card-label-premium">
+                                    <h3>{item.label}</h3>
+                                </div>
                             </motion.div>
                         ))}
                     </div>

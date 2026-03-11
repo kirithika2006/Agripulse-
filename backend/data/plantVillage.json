@@ -1,0 +1,116 @@
+[
+    {
+        "name": "Apple Scab",
+        "description": "Apple scab is a fungal disease of apple trees caused by the ascomycete fungus Venturia inaequalis.",
+        "treatments": [
+            "Fungicides such as captan, myclobutanil, or sulfur.",
+            "Prune and destroy infected leaves and fruit.",
+            "Apply fungicides early in the season."
+        ],
+        "remedies": [
+            "Use resistant apple varieties.",
+            "Rake and destroy fallen leaves in autumn to reduce overwintering spores.",
+            "Apply neem oil or organic sulfur."
+        ],
+        "prevention": [
+            "Ensure good air circulation around trees.",
+            "Water at the base of the plant to keep leaves dry."
+        ]
+    },
+    {
+        "name": "Apple Black Rot",
+        "description": "Black rot is a fungal disease appearing as purple spots on leaves and rot on fruit.",
+        "treatments": [
+            "Captan or thiophanate-methyl fungicides.",
+            "Removal of cankers and mummified fruits."
+        ],
+        "remedies": [
+            "Copper-based organic sprays.",
+            "Sanitation: keeping the orchard clean of debris."
+        ],
+        "prevention": [
+            "Prune out dead wood.",
+            "Remove mummified fruit from trees."
+        ]
+    },
+    {
+        "name": "Corn Common Rust",
+        "description": "Common rust is caused by the fungus Puccinia sorghi, appearing as pustules on leaves.",
+        "treatments": [
+            "Fungicides containing azoxystrobin or pyraclostrobin.",
+            "Monitor fields regularly."
+        ],
+        "remedies": [
+            "Plant resistant corn hybrids.",
+            "Early planting to avoid peak fungal season."
+        ],
+        "prevention": [
+            "Rotate crops.",
+            "Control weeds that may host the fungus."
+        ]
+    },
+    {
+        "name": "Grape Leaf Blight",
+        "description": "Leaf blight causes irregular brown spots on leaves, often leading to defoliation.",
+        "treatments": [
+            "Fungicides like Mancozeb or Chlorothalonil.",
+            "Improving air circulation by pruning."
+        ],
+        "remedies": [
+            "Baking soda solution (1 tbsp per gallon of water).",
+            "Neem oil spray."
+        ],
+        "prevention": [
+            "Mulch under vines to prevent soil splash.",
+            "Water at ground level."
+        ]
+    },
+    {
+        "name": "Tomato Early Blight",
+        "description": "Early blight causes concentric rings on lower leaves, yellowing, and leaf drop.",
+        "treatments": [
+            "Copper fungicides or chlorothalonil.",
+            "Remove infected lower leaves."
+        ],
+        "remedies": [
+            "Remove infected plant debris immediately.",
+            "Stake plants to keep them off the ground."
+        ],
+        "prevention": [
+            "Crop rotation (do not plant tomatoes in same spot for 3 years).",
+            "Use drip irrigation."
+        ]
+    },
+    {
+        "name": "Tomato Late Blight",
+        "description": "Late blight is a serious disease causing dark, water-soaked spots on leaves and fruit rot.",
+        "treatments": [
+            "Preventive fungicides like chlorothalonil or copper.",
+            "Destroy infected plants immediately to prevent spread."
+        ],
+        "remedies": [
+            "No cure once infected; removal is necessary.",
+            "Copper spray can be used as a preventive measure."
+        ],
+        "prevention": [
+            "Plant resistant varieties.",
+            "Avoid overhead watering."
+        ]
+    },
+    {
+        "name": "Healthy Plant",
+        "description": "The plant appears healthy with no visible signs of pests or diseases.",
+        "treatments": [
+            "Continue regular care routine.",
+            "Monitor for any changes."
+        ],
+        "remedies": [
+            "Maintain good soil health.",
+            "Proper watering and sunlight."
+        ],
+        "prevention": [
+            "Regular inspection.",
+            "Balanced fertilization."
+        ]
+    }
+]

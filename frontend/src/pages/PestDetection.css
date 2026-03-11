@@ -1,0 +1,404 @@
+/* PestDetection.css — Scoped with pd- prefix, premium AgriPulse theme */
+
+/* -------- Page Wrapper -------- */
+.pd-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: 'Outfit', sans-serif;
+    background: linear-gradient(135deg, #f1f8e9 0%, #ffffff 100%);
+}
+
+/* -------- Header -------- */
+.pd-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 2.5rem;
+    background: white;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid #eee;
+}
+
+.pd-header-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.pd-header-title h1 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #2e7d32 0%, #4caf50 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0;
+}
+
+.pd-back-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 14px;
+    padding: 0.6rem 1.2rem;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #555;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+}
+
+.pd-back-btn:hover {
+    transform: translateX(-5px);
+    background: #f1f8e9;
+    color: #2e7d32;
+    border-color: rgba(76, 175, 80, 0.3);
+}
+
+/* -------- Main Content Area -------- */
+.pd-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 3rem 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* -------- Intro/Upload Section -------- */
+.pd-upload-section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3rem;
+}
+
+.pd-intro {
+    text-align: center;
+    max-width: 700px;
+}
+
+.pd-intro h2 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #1b5e20;
+    margin-bottom: 1rem;
+}
+
+.pd-intro-text {
+    font-size: 1.2rem;
+    color: #555;
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+/* -------- Card & Shared -------- */
+.pd-card {
+    background: white;
+    border-radius: 32px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+    border: 1px solid #eee;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.pd-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.08);
+}
+
+/* -------- Upload Container -------- */
+.pd-upload-container {
+    width: 100%;
+    max-width: 550px;
+    padding: 3rem;
+    text-align: center;
+}
+
+.pd-upload-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #1b5e20;
+    margin-bottom: 0.5rem;
+}
+
+.pd-subtitle {
+    color: #666;
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+}
+
+/* -------- Drop Zone -------- */
+.pd-drop-zone {
+    border: 3px dashed #c8e6c9;
+    border-radius: 24px;
+    padding: 3rem 2rem;
+    background: #f1f8e9;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin: 1.5rem 0;
+    color: #555;
+}
+
+.pd-drop-zone:hover {
+    border-color: #4caf50;
+    background: rgba(76, 175, 80, 0.05);
+    transform: scale(1.02);
+}
+
+.pd-upload-icon-wrapper {
+    background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+    padding: 1.5rem;
+    border-radius: 22px;
+    color: #2e7d32;
+    box-shadow: 0 8px 15px rgba(46, 125, 50, 0.15);
+}
+
+.pd-hint {
+    font-size: 0.9rem;
+    color: #999;
+    font-weight: 500;
+}
+
+/* -------- Preview -------- */
+.pd-preview-zone {
+    position: relative;
+    margin: 1.5rem 0;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.pd-image-preview {
+    width: 100%;
+    display: block;
+    max-height: 350px;
+    object-fit: cover;
+}
+
+/* -------- Buttons -------- */
+.pd-btn-primary {
+    background: linear-gradient(135deg, #2e7d32 0%, #4caf50 100%);
+    color: white;
+    border: none;
+    padding: 1rem 2.5rem;
+    border-radius: 18px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(46, 125, 50, 0.25);
+    width: 100%;
+}
+
+.pd-btn-primary:hover:not(:disabled) {
+    transform: scale(1.02);
+    box-shadow: 0 12px 30px rgba(46, 125, 50, 0.35);
+}
+
+.pd-btn-primary:disabled {
+    background: #e0e0e0;
+    color: #999;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* -------- Loading -------- */
+.pd-loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    padding: 5rem 2rem;
+}
+
+.pd-spinner {
+    width: 70px;
+    height: 70px;
+    border: 6px solid rgba(76, 175, 80, 0.1);
+    border-top-color: #4caf50;
+    border-radius: 50%;
+    animation: pd-spin 1s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+    filter: drop-shadow(0 0 10px rgba(76, 175, 80, 0.2));
+}
+
+@keyframes pd-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.pd-scanning-text {
+    color: #2e7d32;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* -------- Result -------- */
+.pd-result-header {
+    width: 100%;
+    text-align: center;
+    padding: 3rem 2rem;
+}
+
+.pd-result-header h1 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #1b5e20;
+    margin-bottom: 0.8rem;
+}
+
+.pd-description {
+    color: #555;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    max-width: 650px;
+    margin: 0 auto;
+    font-weight: 500;
+}
+
+.pd-solutions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    width: 100%;
+    padding: 1rem;
+}
+
+.pd-solution-card {
+    padding: 2rem;
+    background: #f9fdf9;
+    border-radius: 24px;
+    border: 1px solid #e8f5e9;
+    transition: all 0.3s ease;
+}
+
+.pd-solution-card:hover {
+    background: white;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+}
+
+.pd-solution-card h3 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #2e7d32;
+    margin-bottom: 1.2rem;
+}
+
+.pd-solution-card ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.pd-solution-card li {
+    position: relative;
+    padding-left: 1.5rem;
+    font-weight: 500;
+    color: #444;
+}
+
+.pd-solution-card li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: #4caf50;
+    font-weight: 900;
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+/* -------- Feature Cards -------- */
+.pd-features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    width: 100%;
+    margin-top: 2rem;
+}
+
+.pd-feature-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 28px;
+    text-align: center;
+    border: 1px solid #eee;
+    transition: all 0.4s ease;
+}
+
+.pd-feature-card:hover {
+    transform: translateY(-10px);
+    background: white;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.06);
+}
+
+.pd-feature-icon {
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.pd-feature-card h3 {
+    color: #1b5e20;
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 0.8rem;
+}
+
+.pd-feature-card p {
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+/* -------- Responsive -------- */
+@media (max-width: 900px) {
+    .pd-features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pd-header {
+        padding: 1rem 1.5rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .pd-header-title h1 {
+        font-size: 1.4rem;
+    }
+
+    .pd-intro h2 {
+        font-size: 1.8rem;
+    }
+
+    .pd-upload-container {
+        padding: 2rem 1.5rem;
+    }
+}

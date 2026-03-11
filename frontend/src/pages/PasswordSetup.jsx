@@ -35,7 +35,7 @@ const PasswordSetup = () => {
 
         setLoading(true);
         try {
-            const response = await fetch('http://localhost:5000/api/register', {
+            const response = await fetch('/api/register', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ name, phoneNumber, password, language: localStorage.getItem('language') || 'en' })
@@ -43,6 +43,9 @@ const PasswordSetup = () => {
             const data = await response.json();
 
             if (response.ok) {
+                // Save user to localStorage for session persistence
+                localStorage.setItem('user', JSON.stringify(data.user));
+
                 // Determine language from user context or backend if persisted
                 // For now, we use current context language
                 setShowRedirect(true);
